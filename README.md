@@ -1,54 +1,105 @@
 # Bodega Fiado
 
-App Android para gestión de crédito informal ("fiado") en bodega personal.
-Funciona completamente offline, sin backend ni autenticación.
+Bodega Fiado es una aplicación móvil desarrollada con Flutter para gestionar ventas al crédito ("fiado") en pequeñas bodegas o negocios.
+
+La aplicación funciona completamente **offline**, utilizando **SQLite** como base de datos local, sin necesidad de backend, autenticación o conexión a Internet.
+
+## Descripción
+
+El objetivo del proyecto es facilitar el registro y seguimiento de clientes, pedidos y pagos, automatizando el cálculo de deudas y permitiendo llevar un mejor control de las ventas realizadas a crédito.
+
+## Características
+
+* Gestión de clientes.
+* Registro de pedidos fiados.
+* Registro de pagos realizados por los clientes.
+* Cálculo automático de la deuda pendiente.
+* Generación de reportes en formato PDF.
+* Configuración de alertas por días sin pago.
+* Funcionamiento completamente offline.
+
+## Tecnologías utilizadas
+
+* Flutter
+* Dart
+* SQLite
+* Provider
+* PDF
 
 ## Requisitos
 
-- Flutter SDK >= 3.0.0 (canal stable)
-- Android SDK con minSdkVersion 21
-- Dispositivo o emulador Android conectado
+* Flutter SDK 3.0 o superior.
+* Android SDK.
+* Dispositivo físico o emulador Android.
 
-## Correr el proyecto
+## Instalación
+
+Clonar el repositorio:
 
 ```bash
-# 1. Instalar dependencias
+git clone https://github.com/tu-usuario/app-fiado.git
+cd app-fiado
+```
+
+Instalar dependencias:
+
+```bash
 flutter pub get
+```
 
-# 2. Verificar dispositivo conectado
+Verificar dispositivos disponibles:
+
+```bash
 flutter devices
+```
 
-# 3. Correr la app
+Ejecutar la aplicación:
+
+```bash
 flutter run
 ```
 
-## Generar APK para instalar en el celular
+## Generar APK
+
+Para generar una versión de producción:
 
 ```bash
 flutter build apk --release
 ```
 
-El APK queda en: `build/app/outputs/flutter-apk/app-release.apk`
+El archivo generado estará disponible en:
 
-Cópialo al celular e instálalo (necesitas habilitar "Instalar apps de fuentes desconocidas" en Ajustes).
+```text
+build/app/outputs/flutter-apk/app-release.apk
+```
 
 ## Estructura del proyecto
 
-```
+```text
 lib/
-├── main.dart                    # Entry point, router, providers, tema
 ├── database/
-│   └── database_helper.dart     # Singleton SQLite con todo el CRUD
-├── models/                      # Modelos de datos
-├── providers/                   # Estado con ChangeNotifier
-├── screens/                     # Pantallas
-└── widgets/                     # Widgets reutilizables
+│   └── database_helper.dart
+├── models/
+├── providers/
+├── screens/
+├── services/
+├── widgets/
+└── main.dart
 ```
 
-## Reglas de negocio clave
+## Reglas de negocio
 
-- **Deuda** = SUM(pedidos) − SUM(pagos confirmados)
-- Los Yapes no confirmados **no** descuentan de la deuda
-- No se puede registrar un pago mayor a la deuda actual
-- No se puede eliminar un cliente con deuda > 0
-- La alerta de días sin pagar se configura en Ajustes (default: 14 días)
+* La deuda de un cliente se calcula como:
+
+```text
+Deuda = Total de pedidos - Total de pagos confirmados
+```
+
+* Los pagos por Yape pendientes de confirmación no descuentan la deuda.
+* No se permite registrar un pago mayor que la deuda actual del cliente.
+* No se puede eliminar un cliente que tenga deuda pendiente.
+* El número de días para mostrar alertas por falta de pago es configurable desde la aplicación.
+
+## Estado del proyecto
+
+La aplicación corresponde a un **MVP funcional**, implementando las funcionalidades esenciales para la gestión de fiados en una bodega de manera local y sin dependencias externas.
