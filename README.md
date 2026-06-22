@@ -6,11 +6,16 @@ Funciona completamente offline utilizando SQLite como base de datos local, sin n
 
 ---
 
-## Descripción
+## El problema que resuelve
 
-Bodega Fiado permite a dueños de bodegas registrar clientes, pedidos y pagos, calcular deudas automáticamente y generar reportes en PDF — todo desde el celular, sin servidores ni cuentas externas.
+Muchos pequeños negocios en Perú gestionan los créditos de sus clientes de forma manual, en cuadernos o de memoria. Esto genera:
 
-Diseñada para la realidad del comercio informal peruano.
+- Errores en el cálculo de deudas
+- Pérdida de registros
+- Falta de control sobre pagos pendientes
+- Dificultad para hacer seguimiento a clientes morosos
+
+Bodega Fiado digitaliza este proceso de forma simple y accesible desde cualquier celular Android, sin depender de internet ni de servicios externos.
 
 ---
 
@@ -124,15 +129,10 @@ build/app/outputs/flutter-apk/app-release.apk
 - Soporte para múltiples sucursales
 - Versión iOS
 - Backup automático de datos
+- Exportación a Excel
 
 ---
 
 ## Autor
 
 Paul Huayhua — [github.com/PaulHuayhua](https://github.com/PaulHuayhua)
-
----
-
-## Licencia
-
-Este proyecto está bajo la licencia MIT.
